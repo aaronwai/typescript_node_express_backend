@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // Compatible with Node.js 20+ (your nvm 24.10.0)
+    "module": "CommonJS", // Matches your package.json "type": "commonjs"
+    "outDir": "./dist", // Compiled JS goes here (matches package.json "main")
+    "rootDir": "./src", // Critical: Source TS files are in src/
+    "strict": true, // Enforce strict type checking (TypeScript’s biggest benefit)
+    "esModuleInterop": true, // Fixes CommonJS/ES module compatibility
+    "skipLibCheck": true, // Skip type checks for node_modules (faster builds)
+    "forceConsistentCasingInFileNames": true, // Avoid case-sensitive bugs
+    "resolveJsonModule": true, // Allow importing JSON files (common in Node.js)
+    "sourceMap": true // Generate source maps (debug TS in dev tools)
+  },
+  "include": ["src/**/*"], // Only compile files in src/
+  "exclude": ["node_modules", "dist"] // Ignore build/output folders
+}
