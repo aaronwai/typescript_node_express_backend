@@ -8,3 +8,4 @@ export * from "./errors/not-found-error";
 
 export * from "./constants";
 export * from "./services/auth";
+export * from "./middleware/current-user";
