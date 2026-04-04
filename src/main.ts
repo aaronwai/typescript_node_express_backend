@@ -28,10 +28,18 @@ import {
   showOneRepairRouter,
   getTypesRepairRouter,
 } from "./routes";
+import cors from "cors";
 const app = express();
 app.set("trust proxy", true);
 app.use(urlencoded({ extended: true }));
 app.use(json());
+app.use(
+  cors({
+    origin: "http://localhost:8080",
+    credentials: true,
+    optionsSuccessStatus: 200,
+  }),
+);
 app.use(
   cookieSession({
     signed: false,

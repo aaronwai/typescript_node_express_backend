@@ -1,19 +1,27 @@
 import { NextFunction, Response, Router, Request } from "express";
-import { BadRequestError, requireAuth, RepairType } from "../../common";
+import { requireAuth, RepairType, validateRequest } from "../../common";
 import Repair from "../../models/repair";
 import Car from "../../models/car";
-
+import { body } from "express-validator";
 const router = Router();
 
 router.post(
   "/new/repair/:carId",
-
+  [
+    body("type")
+      .custom((value, { req }) => {
+        return Object.values(RepairType).some((item) => item === value);
+      })
+      .withMessage(
+        "type should be one of the following: " + Object.values(RepairType),
+      ),
+  ],
+  validateRequest,
   requireAuth,
   async (req: Request, res: Response, next: NextFunction) => {
     const { description, totalCost, type } = req.body;
     const { carId } = req.params;
-    const validTypes = Object.values(RepairType).some((item) => item === type);
-    if (!validTypes) throw new BadRequestError("Invalid repair type");
+
     const repair = Repair.build({
       description,
       type,

@@ -1,11 +1,25 @@
 import { Router, Request, Response, NextFunction } from "express";
 import User from "../../models/user";
 const router = Router();
-import { BadRequestError } from "../../common";
+import { BadRequestError, validateRequest } from "../../common";
 import Auth from "../../common/services/auth";
-
+import { body } from "express-validator";
 router.post(
   "/signup",
+  [
+    body("email")
+      .not()
+      .isEmpty()
+      .isEmail()
+      .withMessage("a valid email is required"),
+
+    body("password")
+      .not()
+      .isEmpty()
+      .isLength({ min: 6 })
+      .withMessage("a valid password is required"),
+  ],
+  validateRequest,
   async (req: Request, res: Response, next: NextFunction) => {
     const { email, password } = req.body;
     const existingUser = await User.findOne({ email });
