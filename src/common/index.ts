@@ -9,3 +9,6 @@ export * from "./errors/not-found-error";
 export * from "./constants";
 export * from "./services/auth";
 export * from "./middleware/current-user";
+export * from "./middleware/error-handler";
+export * from "./middleware/require-auth";
+export * from "./middleware/upload-img";

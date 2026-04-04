@@ -1,16 +1,20 @@
 import mongoose from "mongoose";
 import { Auth } from "../common/services/auth";
+import { CarDoc } from "./car";
+import { SaleDoc } from "./sale";
 interface UserAttrs {
   email: string;
   password: string;
+  cars: Array<CarDoc>;
+  sales: Array<SaleDoc>;
 }
 
 export interface UserDoc extends mongoose.Document {
   id: string;
   email: string;
   password: string;
-  cars: mongoose.Types.ObjectId[];
-  sales: mongoose.Types.ObjectId[];
+  cars: Array<CarDoc>;
+  sales: Array<SaleDoc>;
 }
 
 interface UserModel extends mongoose.Model<UserDoc> {

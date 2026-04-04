@@ -4,3 +4,4 @@ export interface JwtPayload {
 }
 
 export const JWT_KEY = process.env.JWT_KEY || "defaultsecretkey";
+export const uploadDir = "uploads/";

@@ -1,17 +1,28 @@
 import mongoose from "mongoose";
 import { CarState } from "../common/types/car-state";
-
+import { ImageDoc } from "./image";
+import { RepairDoc } from "./repair";
+import { SaleDoc } from "./sale";
+import { UserDoc } from "./user";
 interface CarAttrs {
   make: string;
   purchasePrice: number;
   purchaseDate: string;
-  state: CarState;
+  state?: CarState;
+  pictures: Array<ImageDoc>;
+  repairs?: Array<RepairDoc>;
+  sales?: Array<SaleDoc>;
+  user: UserDoc | string;
 }
 export interface CarDoc extends mongoose.Document {
   make: string;
   purchasePrice: number;
   purchaseDate: string;
-  state: CarState;
+  state?: CarState;
+  pictures: Array<ImageDoc>;
+  repairs?: Array<RepairDoc>;
+  sales?: Array<SaleDoc>;
+  user: UserDoc | string;
 }
 
 interface CarModel extends mongoose.Model<CarDoc> {
@@ -52,6 +63,10 @@ const carSchema = new mongoose.Schema({
   sale: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Sale",
+  },
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
   },
 });
 
