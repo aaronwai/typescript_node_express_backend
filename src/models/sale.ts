@@ -4,14 +4,14 @@ import { CarDoc } from "./car";
 interface SaleAttrs {
   salePrice: number;
   saleDate: string;
-  profite: number;
-  carDoc: CarDoc;
+  profit: number;
+  car: CarDoc;
 }
 export interface SaleDoc extends mongoose.Document {
   salePrice: number;
   saleDate: string;
-  profite: number;
-  carDoc: CarDoc;
+  profit: number;
+  car: CarDoc;
 }
 interface SaleModel extends mongoose.Model<SaleDoc> {
   build(attrs: SaleAttrs): SaleDoc;
@@ -26,7 +26,7 @@ const saleSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  profite: {
+  profit: {
     type: Number,
     required: true,
   },

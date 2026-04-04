@@ -5,12 +5,28 @@ import { json, urlencoded } from "body-parser";
 import mongoose from "mongoose";
 import cookieSession from "cookie-session";
 import { ErrorHandler } from "./common/middleware/error-handler";
-import { currentUser } from "./common";
+import { currentUser, NotFoundError } from "./common";
 import {
   signinRouter,
   signupRouter,
   signoutRouter,
   currentUserRouter,
+  newCarRouter,
+  updateCarRouter,
+  deleteCarRouter,
+  showAllCarRouter,
+  showOneCarRouter,
+  newSaleRouter,
+  updateSaleRouter,
+  deleteSaleRouter,
+  showAllSaleRouter,
+  showOneSaleRouter,
+  newRepairRouter,
+  updateRepairRouter,
+  deleteRepairRouter,
+  showAllRepairRouter,
+  showOneRepairRouter,
+  getTypesRepairRouter,
 } from "./routes";
 const app = express();
 app.set("trust proxy", true);
@@ -27,6 +43,25 @@ app.use(signinRouter);
 app.use(signupRouter);
 app.use(signoutRouter);
 app.use(currentUserRouter);
+app.use(newCarRouter);
+app.use(updateCarRouter);
+app.use(deleteCarRouter);
+app.use(showAllCarRouter);
+app.use(showOneCarRouter);
+app.use(newSaleRouter);
+app.use(updateSaleRouter);
+app.use(deleteSaleRouter);
+app.use(showAllSaleRouter);
+app.use(showOneSaleRouter);
+app.use(newRepairRouter);
+app.use(updateRepairRouter);
+app.use(deleteRepairRouter);
+app.use(showAllRepairRouter);
+app.use(showOneRepairRouter);
+app.use(getTypesRepairRouter);
+app.all("*", async (req, res) => {
+  throw new NotFoundError();
+});
 app.use(ErrorHandler);
 const start = async () => {
   if (!process.env.MONGO_URI)
