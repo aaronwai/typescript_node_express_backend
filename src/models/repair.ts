@@ -2,12 +2,12 @@ import mongoose from "mongoose";
 import { RepairType } from "../common";
 interface RepairAttrs {
   description: string;
-  Totalcost: number;
+  totalCost: number;
   type: RepairType;
 }
 export interface RepairDoc extends mongoose.Document {
   description: string;
-  Totalcost: number;
+  totalCost: number;
   type: RepairType;
 }
 interface RepairModel extends mongoose.Model<RepairDoc> {
@@ -18,7 +18,7 @@ const repairSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  Totalcost: {
+  totalCost: {
     type: Number,
     required: true,
   },
@@ -32,5 +32,5 @@ const repairSchema = new mongoose.Schema({
 repairSchema.statics.build = (attrs: RepairAttrs) => {
   return new Repair(attrs);
 };
-const Repair = mongoose.model("Repair", repairSchema);
+const Repair = mongoose.model<RepairDoc, RepairModel>("Repair", repairSchema);
 export default Repair;

@@ -13,8 +13,8 @@ export interface UserDoc extends mongoose.Document {
   id: string;
   email: string;
   password: string;
-  cars: Array<CarDoc>;
-  sales: Array<SaleDoc>;
+  cars?: Array<CarDoc>;
+  sales?: Array<SaleDoc>;
 }
 
 interface UserModel extends mongoose.Model<UserDoc> {
