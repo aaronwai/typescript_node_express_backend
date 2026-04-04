@@ -5,8 +5,8 @@ import { SaleDoc } from "./sale";
 interface UserAttrs {
   email: string;
   password: string;
-  cars: Array<CarDoc>;
-  sales: Array<SaleDoc>;
+  cars?: Array<CarDoc>;
+  sales?: Array<SaleDoc>;
 }
 
 export interface UserDoc extends mongoose.Document {
