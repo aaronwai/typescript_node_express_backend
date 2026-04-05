@@ -9,8 +9,9 @@
     "skipLibCheck": true, // Skip type checks for node_modules (faster builds)
     "forceConsistentCasingInFileNames": true, // Avoid case-sensitive bugs
     "resolveJsonModule": true, // Allow importing JSON files (common in Node.js)
-    "sourceMap": true // Generate source maps (debug TS in dev tools)
+    "sourceMap": true, // Generate source maps (debug TS in dev tools)
+    "types": ["node", "jest", "@types/cors"]
   },
-  "include": ["src/**/*"], // Only compile files in src/
+  "include": ["src/**/*", "test/**/*"], // Only compile files in src/
   "exclude": ["node_modules", "dist"] // Ignore build/output folders
 }
